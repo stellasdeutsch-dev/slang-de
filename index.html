@@ -491,6 +491,15 @@ section>.wrap>.lede{margin-left:auto;margin-right:auto}
 .tgt:hover .tgi{scale:1.08}
 
 @media (prefers-reduced-motion: reduce){.ring,.ring img,.badge svg{animation:none!important}}
+
+/* no photos */
+.hphone{position:relative;z-index:1;text-align:left}
+.hphone .phone{width:min(320px,100%)}
+@media(min-width:960px){.hphone{grid-column:2;grid-row:1/4;align-self:end;margin-bottom:-40px}}
+@media(max-width:959px){.hphone{margin-top:6px}}
+.tcore{margin:0 auto}
+.lcore .clogo{position:relative;width:120px;height:120px;border-radius:30px;background:var(--peach);padding:10px}
+.tlogo{width:84px;height:84px;border-radius:22px;background:var(--peach);padding:8px;margin-bottom:8px}
 /* reveal fallback */
 .rv{transition:translate .7s cubic-bezier(.2,.8,.2,1)}
 html:not(.gs) .rv:not(.in){translate:0 26px}
@@ -617,6 +626,11 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 .ask2 .plane{position:absolute;width:170px;right:8%;top:-118px;z-index:3;pointer-events:none}
 @media(max-width:700px){.ask2 .plane{width:110px;top:-84px}}
 .plat .wrap>h2.mega{max-width:none}
+
+.aM.nophoto{min-height:300px;display:flex;align-items:center;justify-content:center}
+.aM.nophoto .badge{position:relative;right:auto;bottom:auto;width:260px;height:260px}
+.aM.nophoto .badge span{font-size:16px;padding:0 44px}
+.aM.nophoto .badge b{font-size:72px}
 </style>
 
 
@@ -719,7 +733,13 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
       <img class="hbg" src="media/bg-room.webp" alt="" width="1280" height="720">
       <div class="hgrid">
         <h1 class="mega hsplit" id="h1"><span class="hL">Немецкий <br>в чатах</span> <span class="hR"><span class="pc">ka, vllt</span> <br>и Digga</span></h1>
-        <img class="hphoto" src="media/shyngys-hero.webp" alt="Шынгыс, автор гайда" width="655" height="922">
+        <div class="phwrap hphone" id="phwrap">
+        <div class="phone">
+          <div class="chat-h"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Kurs B1 · Gruppe</b><small>Lena, Max, Jonas и ты</small></div></div>
+          <div class="chat" id="chat"></div>
+          <button class="trb" id="trb" type="button"><svg class="ic"><use href="#i-eye"/></svg><span>Показать перевод</span></button>
+        </div>
+      </div>
         <div class="hA"><p>Сленг из немецких чатов: <b>30 слов</b>, озвучка и <b>10 заданий</b>.</p><a class="play" href="#story" aria-label="Начать разбор"><svg class="ic"><use href="#i-arrow-down"/></svg></a></div>
         <div class="hB"><a class="btn big" href="#story">Начать разбор</a></div>
       </div>
@@ -762,13 +782,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 <section id="what" data-name="Что это">
   <div class="wrap">
     <div class="task">
-      <div class="phwrap" id="phwrap">
-        <div class="phone">
-          <div class="chat-h"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Kurs B1 · Gruppe</b><small>Lena, Max, Jonas и ты</small></div></div>
-          <div class="chat" id="chat"></div>
-          <button class="trb" id="trb" type="button"><svg class="ic"><use href="#i-eye"/></svg><span>Показать перевод</span></button>
-        </div>
-      </div>
+      <div class="core2 tcore" aria-hidden="true"><div class="ring"><img src="media/obj-bubble.webp" alt="" width="279" height="216" loading="lazy"></div><img class="cphone" src="media/obj-phone.webp" alt="" width="177" height="214" loading="lazy"></div>
       <div class="taskR">
         <h2 class="mega">Что это вообще такое</h2>
         <p class="lede">Чат-немецкий это обычный немецкий <b>на диете</b>. Буквы режут. Слоги меняют на цифры. Английский заходит без визы.</p>
@@ -800,7 +814,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
         <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-messages-square"/></svg></span><div><b>Групповые чаты</b><span>Курс, работа, родители из Kita. Тебя отметили. Понятно, что надо ответить. Знать бы на что.</span></div></div>
         <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-message-square-heart"/></svg></span><div><b>Комменты и сторис</b><span>Под рилсом пишут <span lang="en">Peak</span>. Пик чего? Горы? Карьеры?</span></div></div>
       </div>
-      <div class="core2" aria-hidden="true"><div class="ring"><img src="media/obj-bubble.webp" alt="" width="279" height="216" loading="lazy"></div><img class="cphone" src="media/obj-phone.webp" alt="" width="177" height="214" loading="lazy"></div>
+      <div class="core2 lcore" aria-hidden="true"><img class="clogo" src="media/logo.webp" alt="" width="160" height="160" loading="lazy"></div>
       <div class="side">
         <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-heart-handshake"/></svg></span><div><b>Друзья и свидания</b><span><span lang="de">hdl</span> от подруги и <span lang="de">ild</span> от того, кто нравится. Разница огромная. Очень.</span></div></div>
         <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-tv"/></svg></span><div><b>Сериалы и стримы</b><span><span lang="de">Digga</span> звучит в каждом втором немецком видео. Субтитры его не спасают.</span></div></div>
@@ -1015,7 +1029,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
         <p class="aq"><svg class="ic"><use href="#i-quote"/></svg>Пишу гайды своим языком. Без духоты и без "откройте страницу 42".</p>
         <div class="kpis"><div><span class="num" data-count="340" data-suf="+">340+</span><small>гайдов от A0 до C1</small></div><div><span class="num" data-count="7500" data-suf="+">7500+</span><small>слов с озвучкой</small></div></div>
       </div>
-      <div class="aM"><img src="media/shyngys-author.webp" alt="Шынгыс" width="522" height="954" loading="lazy"><div class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M198.0,100.0 L195.4,105.0 L189.7,109.4 L185.2,113.5 L185.2,118.1 L188.9,123.8 L192.1,129.9 L191.2,135.0 L185.7,138.2 L178.8,140.2 L174.5,143.0 L174.2,148.2 L175.9,155.2 L175.9,161.5 L172.0,164.8 L165.1,165.1 L158.3,164.8 L154.3,167.1 L153.0,172.9 L152.0,180.1 L149.0,184.9 L143.4,185.1 L136.7,182.4 L130.9,180.6 L126.9,182.9 L123.8,188.9 L120.1,194.7 L115.3,196.5 L109.8,193.3 L104.6,188.4 L100.0,186.0 L95.4,188.4 L90.2,193.3 L84.7,196.5 L79.9,194.7 L76.2,188.9 L73.1,182.9 L69.1,180.6 L63.3,182.4 L56.6,185.1 L51.0,184.9 L48.0,180.1 L47.0,172.9 L45.7,167.1 L41.7,164.8 L34.9,165.1 L28.0,164.8 L24.1,161.5 L24.1,155.2 L25.8,148.2 L25.5,143.0 L21.2,140.2 L14.3,138.2 L8.8,135.0 L7.9,129.9 L11.1,123.8 L14.8,118.1 L14.8,113.5 L10.3,109.4 L4.6,105.0 L2.0,100.0 L4.6,95.0 L10.3,90.6 L14.8,86.5 L14.8,81.9 L11.1,76.2 L7.9,70.1 L8.8,65.0 L14.3,61.8 L21.2,59.8 L25.5,57.0 L25.8,51.8 L24.1,44.8 L24.1,38.5 L28.0,35.2 L34.9,34.9 L41.7,35.2 L45.7,32.9 L47.0,27.1 L48.0,19.9 L51.0,15.1 L56.6,14.9 L63.3,17.6 L69.1,19.4 L73.1,17.1 L76.2,11.1 L79.9,5.3 L84.7,3.5 L90.2,6.7 L95.4,11.6 L100.0,14.0 L104.6,11.6 L109.8,6.7 L115.3,3.5 L120.1,5.3 L123.8,11.1 L126.9,17.1 L130.9,19.4 L136.7,17.6 L143.4,14.9 L149.0,15.1 L152.0,19.9 L153.0,27.1 L154.3,32.9 L158.3,35.2 L165.1,34.9 L172.0,35.2 L175.9,38.5 L175.9,44.8 L174.2,51.8 L174.5,57.0 L178.8,59.8 L185.7,61.8 L191.2,65.0 L192.1,70.1 L188.9,76.2 L185.2,81.9 L185.2,86.5 L189.7,90.6 L195.4,95.0 L198.0,100.0Z"/></svg><span><b data-count="100" data-suf="+">100+</b>студентов прошли наши разговорные клубы</span></div></div>
+      <div class="aM nophoto"><div class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M198.0,100.0 L195.4,105.0 L189.7,109.4 L185.2,113.5 L185.2,118.1 L188.9,123.8 L192.1,129.9 L191.2,135.0 L185.7,138.2 L178.8,140.2 L174.5,143.0 L174.2,148.2 L175.9,155.2 L175.9,161.5 L172.0,164.8 L165.1,165.1 L158.3,164.8 L154.3,167.1 L153.0,172.9 L152.0,180.1 L149.0,184.9 L143.4,185.1 L136.7,182.4 L130.9,180.6 L126.9,182.9 L123.8,188.9 L120.1,194.7 L115.3,196.5 L109.8,193.3 L104.6,188.4 L100.0,186.0 L95.4,188.4 L90.2,193.3 L84.7,196.5 L79.9,194.7 L76.2,188.9 L73.1,182.9 L69.1,180.6 L63.3,182.4 L56.6,185.1 L51.0,184.9 L48.0,180.1 L47.0,172.9 L45.7,167.1 L41.7,164.8 L34.9,165.1 L28.0,164.8 L24.1,161.5 L24.1,155.2 L25.8,148.2 L25.5,143.0 L21.2,140.2 L14.3,138.2 L8.8,135.0 L7.9,129.9 L11.1,123.8 L14.8,118.1 L14.8,113.5 L10.3,109.4 L4.6,105.0 L2.0,100.0 L4.6,95.0 L10.3,90.6 L14.8,86.5 L14.8,81.9 L11.1,76.2 L7.9,70.1 L8.8,65.0 L14.3,61.8 L21.2,59.8 L25.5,57.0 L25.8,51.8 L24.1,44.8 L24.1,38.5 L28.0,35.2 L34.9,34.9 L41.7,35.2 L45.7,32.9 L47.0,27.1 L48.0,19.9 L51.0,15.1 L56.6,14.9 L63.3,17.6 L69.1,19.4 L73.1,17.1 L76.2,11.1 L79.9,5.3 L84.7,3.5 L90.2,6.7 L95.4,11.6 L100.0,14.0 L104.6,11.6 L109.8,6.7 L115.3,3.5 L120.1,5.3 L123.8,11.1 L126.9,17.1 L130.9,19.4 L136.7,17.6 L143.4,14.9 L149.0,15.1 L152.0,19.9 L153.0,27.1 L154.3,32.9 L158.3,35.2 L165.1,34.9 L172.0,35.2 L175.9,38.5 L175.9,44.8 L174.2,51.8 L174.5,57.0 L178.8,59.8 L185.7,61.8 L191.2,65.0 L192.1,70.1 L188.9,76.2 L185.2,81.9 L185.2,86.5 L189.7,90.6 L195.4,95.0 L198.0,100.0Z"/></svg><span><b data-count="100" data-suf="+">100+</b>студентов прошли наши разговорные клубы</span></div></div>
       <ul class="aR">
         <li class="rv"><span class="ibox"><svg class="ic"><use href="#i-layers"/></svg></span>Две платформы: A0-A2 и B1-C1</li>
         <li class="rv"><span class="ibox"><svg class="ic"><use href="#i-book-open"/></svg></span>Гайды тем же языком, что этот</li>
@@ -1137,7 +1151,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
         <a class="btn big" href="#price">Забрать платформу A0-C1</a>
         
       </div>
-      <div class="tcard tph"><img src="media/shyngys-thanks.webp" alt="Шынгыс" width="620" height="622" loading="lazy"></div>
+      <div class="tcard"><img class="tlogo" src="media/logo.webp" alt="" width="160" height="160" loading="lazy"><b>Шпаргалка на 30 слов</b><span>Сохрани и проверь себя завтра</span><a class="tgt" href="#sum"><span class="tgi" style="background:var(--peach);color:#1b1208"><svg class="ic"><use href="#i-layers"/></svg></span>Открыть шпаргалку</a></div>
     </div>
   </div></div>
 </section>
@@ -1648,12 +1662,11 @@ function slangInit(){
   /* ---------- reveals and headings ---------- */
   if(G){
     ScrollTrigger.batch('.rv', {start:'top 90%', once:true, onEnter:function(b){ G.from(b, {y:40, rotation:function(i){ return i%2 ? 1.5 : -1.5; }, duration:.7, ease:'back.out(1.6)', stagger:.08}); }});
-    G.from('.hphoto', {y:90, scale:.92, duration:1.2, ease:'power3.out', delay:.15});
+    G.from('.hphone', {y:90, scale:.92, duration:1.2, ease:'power3.out', delay:.15});
     G.from('.hc', {y:40, duration:.8, ease:'back.out(1.8)', stagger:.12, delay:.5});
     G.from('.play', {scale:.3, rotation:-90, duration:1, ease:'elastic.out(1,.45)', delay:.7});
     if($('.swave')) G.fromTo('.swave', {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', ease:'none', scrollTrigger:{trigger:'#steps', start:'top 80%', end:'center 50%', scrub:true}});
     G.from('.cphone', {y:40, rotation:-30, duration:1, ease:'back.out(1.6)', scrollTrigger:{trigger:'.core2', start:'top 85%', once:true}});
-    if($('.aM')) G.from('.aM img', {y:60, duration:1, ease:'power3.out', scrollTrigger:{trigger:'.aM', start:'top 85%', once:true}});
     if($('.badge')) G.from('.badge', {scale:.3, rotation:-60, duration:1.1, ease:'elastic.out(1,.45)', scrollTrigger:{trigger:'.aM', start:'top 75%', once:true}});
     if(window.SplitText){
       $$('h2.mega').forEach(function(hd){
