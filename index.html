@@ -322,6 +322,44 @@ footer{border-top:1px solid #1c1c1c;padding:30px 0 110px;color:var(--mute2);font
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer a{transition:color .2s}
 footer a:hover{color:var(--peach)}
+
+/* visuals */
+.wrap{position:relative;z-index:1}
+.fl{position:absolute;z-index:0;pointer-events:none;width:var(--s,96px);height:auto;animation:flt 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes flt{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -14px;rotate:6deg}}
+@media(max-width:700px){.fl{width:calc(var(--s,96px)*.62)}}
+.pic{height:150px;border-radius:var(--r2);background:var(--card2);display:flex;align-items:center;justify-content:center;margin:-6px -6px 16px;overflow:hidden;position:relative}
+.pic img{width:112px;height:112px;object-fit:contain;transition:scale .35s,rotate .35s}
+.card:hover .pic img{scale:1.08;rotate:-6deg}
+.pic:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:1px dashed #333;z-index:0}
+.pic img{position:relative;z-index:1}
+.stem{position:absolute;right:14px;top:12px;width:58px;height:58px;transition:scale .3s,rotate .3s}
+.st{position:relative}
+.st:hover .stem{scale:1.12;rotate:8deg}
+.band{background:var(--peach);color:#1b1208;overflow:hidden;rotate:-2deg;margin:10px -20px;padding:14px 0;position:relative;z-index:2}
+.band.dark{background:#161616;color:var(--ink);rotate:1.5deg;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .trk{display:flex;width:max-content;gap:28px;align-items:center;animation:mq 30s linear infinite}
+html.gs .band .trk{animation:none}
+@keyframes mq{to{translate:-50% 0}}
+.band span{font-family:var(--f-head);font-weight:700;font-size:clamp(26px,5vw,40px);white-space:nowrap;line-height:1}
+.band img{width:44px;height:44px;flex:none}
+.bandwrap{overflow:hidden;padding:18px 0}
+.react{position:absolute;width:40px;height:40px;pointer-events:none;z-index:3}
+.phwrap{position:relative}
+.emo{width:28px;height:28px;vertical-align:middle;display:inline-block}
+.fc .fa .emo{width:54px;height:54px;align-self:flex-end;margin-top:-6px;transition:scale .3s,rotate .3s}
+.fc:hover .fa .emo{scale:1.1;rotate:-8deg}
+.recout .rimg{width:64px;height:64px;flex:none}
+.stop .si{color:var(--peach);margin-left:auto}
+.stop .top2{display:flex;align-items:center;gap:10px}
+.plane{position:absolute;width:150px;right:4%;top:-60px;z-index:3;pointer-events:none}
+@media(max-width:700px){.plane{width:96px;top:-40px}}
+.ask{position:relative}
+.reacts{position:relative}
+@media(max-width:699px){.fl.side{display:none}}
+@media(min-width:700px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding-right:140px}.fl.side{right:0!important;top:10px!important}}
+@media(min-width:1320px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding-right:0}.fl.side{right:-118px!important;width:104px}}
+@media (prefers-reduced-motion: reduce){.fl{animation:none}.band .trk{animation:none}}
 /* reveal fallback */
 .rv{transition:translate .7s cubic-bezier(.2,.8,.2,1)}
 html:not(.gs) .rv:not(.in){translate:0 26px}
@@ -533,7 +571,10 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
         <div class="stat"><span class="num" data-count="12">12</span><span>минут чтения</span></div>
       </div>
     </div>
-    <div>
+    <div class="phwrap" id="phwrap">
+      <img class="fl" data-sp="-.3" src="media/em-rolling.webp" alt="" style="--s:100px;left:-46px;top:-64px" width="110" height="110">
+      <img class="fl" data-sp=".5" src="media/em-thinking.webp" alt="" style="--s:92px;right:-10px;top:38%;--d:-2s" width="92" height="92">
+      <img class="fl" data-sp="-.4" src="media/em-point.webp" alt="" style="--s:84px;left:-6px;bottom:-24px;--d:-4s" width="84" height="84">
       <div class="phone">
         <div class="chat-h"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Kurs B1 · Gruppe</b><small>Lena, Max, Jonas и ты</small></div></div>
         <div class="chat" id="chat"></div>
@@ -543,6 +584,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   </div>
 </section>
 
+<div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>ka</span><img src="media/em-sweat.webp" alt="" width="44" height="44" loading="lazy"><span>vllt</span><img src="media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>gn8</span><img src="media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>Digga</span><img src="media/em-victory.webp" alt="" width="44" height="44" loading="lazy"><span>isso</span><img src="media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>hdl</span><img src="media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>btw</span><img src="media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>Läuft</span><img src="media/em-walk.webp" alt="" width="44" height="44" loading="lazy"><span>Peak</span><img src="media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>tdm</span><img src="media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>ka</span><img src="media/em-sweat.webp" alt="" width="44" height="44" loading="lazy"><span>vllt</span><img src="media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>gn8</span><img src="media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>Digga</span><img src="media/em-victory.webp" alt="" width="44" height="44" loading="lazy"><span>isso</span><img src="media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>hdl</span><img src="media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>btw</span><img src="media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>Läuft</span><img src="media/em-walk.webp" alt="" width="44" height="44" loading="lazy"><span>Peak</span><img src="media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>tdm</span><img src="media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
 <!-- STORY -->
 <section id="story" data-name="История">
   <div class="wrap">
@@ -550,15 +592,15 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <p class="lede">Пять сообщений. Целый вечер. Сейчас расскажу.</p>
     <div class="sp"></div>
     <div class="story">
-      <article class="st rv"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-messages-square"/></svg></span>21:04 · групповой чат</div>
+      <article class="st rv"><img class="stem" src="media/em-sweat.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-messages-square"/></svg></span>21:04 · групповой чат</div>
         <p>Добавили в чат курса. Двенадцать человек. Немецкий у меня вроде нормальный.</p>
         <p>Первое сообщение: <span class="de" lang="de">kp, wer kommt?</span></p>
         <p>Я завис. Капэ. Коммунистическая партия? Полез в словарь. Словарь молчит.</p></article>
-      <article class="st rv"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-hand"/></svg></span>21:30 · личка соседке</div>
+      <article class="st rv"><img class="stem" src="media/em-monocle.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-hand"/></svg></span>21:30 · личка соседке</div>
         <p>Пишу соседке по парте. Говорю, что такое <span class="de" lang="de">kp</span>. Говорит, <span class="de" lang="de">kein Plan</span>.</p>
         <p>Говорю, а <span class="de" lang="de">vllt</span>? Говорит, <span class="de" lang="de">vielleicht</span>.</p>
         <p>Говорю, а <span class="de" lang="de">gn8</span>? Говорит, ты серьёзно? <span class="de" lang="de">Gute Nacht</span>. Восемь это <span class="de" lang="de">acht</span>.</p></article>
-      <article class="st rv"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-moon"/></svg></span>23:58 · итог вечера</div>
+      <article class="st rv"><img class="stem" src="media/em-grimace.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-moon"/></svg></span>23:58 · итог вечера</div>
         <p>Ответил в чат <span class="de" lang="de">Ja</span>. На вопрос, кто придёт. Пришлось прийти.</p>
         <p>Потратил вечер на пять сообщений. Расскажу, чтобы ты вечер не терял.</p></article>
     </div>
@@ -570,11 +612,12 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </section>
 
 <!-- WHAT -->
-<section id="what" data-name="Что это">
+<section id="what" class="hasfl" data-name="Что это">
   <div class="wrap">
     <h2 class="mega">Что это вообще такое</h2>
     <p class="lede">Чат-немецкий это обычный немецкий на диете. Буквы режут. Слоги меняют на цифры. Английский заходит без визы. <b>Грамматика остаётся.</b> Порядок слов тоже. Это важно, вернёмся к этому.</p>
     <div class="sp"></div>
+    <img class="fl side" data-sp=".25" src="media/em-detective.webp" alt="" style="--s:120px;right:2%;top:40px" width="120" height="120">
     <div class="comp" id="comp0">
       <div class="cw" id="cw0" aria-label="keine Ahnung превращается в ka"></div>
       <div class="csteps" id="cs0"><i>1. Фраза</i><i>2. Режем</i><i>3. Склеиваем</i></div>
@@ -582,9 +625,9 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     </div>
     <div class="sp"></div>
     <div class="grid g3">
-      <div class="card rel rv"><span class="ibox"><svg class="ic"><use href="#i-scissors"/></svg></span><h3>Экономия</h3><p>Из фразы остаются первые буквы или скелет из согласных. Остальное в мусор.</p><span class="ghostn">01</span></div>
-      <div class="card rel rv"><span class="ibox tg"><svg class="ic"><use href="#i-globe"/></svg></span><h3>Английский</h3><p><span class="de" lang="en">btw, idk, brb</span>. Их даже не переводят. Немцы сами так пишут.</p><span class="ghostn">02</span></div>
-      <div class="card rel rv"><span class="ibox"><svg class="ic"><use href="#i-sparkles"/></svg></span><h3>Новые слова</h3><p>Каждый год появляется слово года. Через год половина из них уже кринж.</p><span class="ghostn">03</span></div>
+      <div class="card rel rv"><div class="pic"><img src="media/em-stopwatch.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Экономия</h3><p>Из фразы остаются первые буквы или скелет из согласных. Остальное в мусор.</p><span class="ghostn">01</span></div>
+      <div class="card rel rv"><div class="pic"><img src="media/em-map.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Английский</h3><p><span class="de" lang="en">btw, idk, brb</span>. Их даже не переводят. Немцы сами так пишут.</p><span class="ghostn">02</span></div>
+      <div class="card rel rv"><div class="pic"><img src="media/em-starstruck.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Новые слова</h3><p>Каждый год появляется слово года. Через год половина из них уже кринж.</p><span class="ghostn">03</span></div>
     </div>
   </div>
 </section>
@@ -596,12 +639,12 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <p class="lede">Учебник учит писать письмо в Bürgeramt. Друзья пишут <span class="de" lang="de">vllt</span> и <span class="de" lang="de">ka</span>. Понимаешь только первое, значит понимаешь половину Германии.</p>
     <div class="sp"></div>
     <div class="grid g4">
-      <div class="card rv"><span class="ibox"><svg class="ic"><use href="#i-messages-square"/></svg></span><h3>Групповые чаты</h3><p>Курс, работа, родители из Kita. Тебя отметили. Понятно, что надо ответить. Знать бы на что.</p></div>
-      <div class="card rv"><span class="ibox"><svg class="ic"><use href="#i-message-square-heart"/></svg></span><h3>Комменты и сторис</h3><p>Под рилсом пишут <span class="de" lang="en">Peak</span>. Пик чего? Горы? Карьеры?</p></div>
-      <div class="card rv"><span class="ibox"><svg class="ic"><use href="#i-heart-handshake"/></svg></span><h3>Друзья и свидания</h3><p><span class="de" lang="de">hdl</span> от подруги и <span class="de" lang="de">ild</span> от человека, который тебе нравится. Разница огромная. Очень.</p></div>
-      <div class="card rv"><span class="ibox"><svg class="ic"><use href="#i-tv"/></svg></span><h3>Сериалы и стримы</h3><p><span class="de" lang="de">Digga</span> звучит в каждом втором немецком видео. Субтитры его не спасают.</p></div>
+      <div class="card rv"><div class="pic"><img src="media/em-speech.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Групповые чаты</h3><p>Курс, работа, родители из Kita. Тебя отметили. Понятно, что надо ответить. Знать бы на что.</p></div>
+      <div class="card rv"><div class="pic"><img src="media/em-eyes.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Комменты и сторис</h3><p>Под рилсом пишут <span class="de" lang="en">Peak</span>. Пик чего? Горы? Карьеры?</p></div>
+      <div class="card rv"><div class="pic"><img src="media/em-loveyou.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Друзья и свидания</h3><p><span class="de" lang="de">hdl</span> от подруги и <span class="de" lang="de">ild</span> от человека, который тебе нравится. Разница огромная. Очень.</p></div>
+      <div class="card rv"><div class="pic"><img src="media/em-cinema.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Сериалы и стримы</h3><p><span class="de" lang="de">Digga</span> звучит в каждом втором немецком видео. Субтитры его не спасают.</p></div>
     </div>
-    <div class="warn rv"><svg class="ic"><use href="#i-shield-alert"/></svg><div><b>Где это нахрен не нужно.</b> Письмо в ведомство, Vermieter, школа ребёнка, работа, экзамен. Там полные слова и <span class="de" lang="de">Sie</span>. Об этом отдельный блок ниже.</div></div>
+    <div class="warn rv"><img class="emo" src="media/em-light.webp" alt="" style="width:44px;height:44px" loading="lazy"><div><b>Где это нахрен не нужно.</b> Письмо в ведомство, Vermieter, школа ребёнка, работа, экзамен. Там полные слова и <span class="de" lang="de">Sie</span>. Об этом отдельный блок ниже.</div></div>
   </div>
 </section>
 
@@ -652,11 +695,12 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </section>
 
 <!-- ORDER -->
-<section id="order" data-name="Порядок слов">
+<section id="order" class="hasfl" data-name="Порядок слов">
   <div class="wrap">
     <h2 class="mega">Буквы режут. Грамматику нет</h2>
     <p class="lede">Вот тут все и проседают. Сокращения выучили, а фразу собирают по-русски. Немец даже в чате держит глагол на своём месте.</p>
     <div class="sp"></div>
+    <img class="fl side" data-sp=".25" src="media/em-swap.webp" alt="" style="--s:110px;right:1%;top:20px;--d:-1s" width="110" height="110">
     <div class="lanes">
       <div class="lane rv"><small><svg class="ic"><use href="#i-message-square-heart"/></svg>Как пишем мы</small><div class="slots" id="laneRu"><span class="slot">Может,</span><span class="slot">приду</span><span class="slot">позже</span></div></div>
       <div class="lane rv"><small><svg class="ic"><use href="#i-messages-square"/></svg>Как пишет немец</small><div class="slots" id="laneDe"><span class="slot" lang="de"><sup>1</sup>Vllt</span><span class="slot v" lang="de"><sup>2</sup>komm</span><span class="slot" lang="de"><sup>3</sup>ich</span><span class="slot" lang="de"><sup>4</sup>später</span><button class="say" data-say="Vielleicht komm ich später." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div>
@@ -671,7 +715,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   <div class="wrap">
     <h2 class="mega">Слова, которых нет в учебнике</h2>
     <p class="lede">Каждый год Langenscheidt выбирает молодёжное слово года. Голосуют онлайн. В этом году голосовали от 11 до 20 лет. То есть те, кто живёт в соцсетях. Вот топ-3.</p>
-    <div class="pod" id="pod">
+    <div class="pod" id="pod" style="position:relative;margin-top:120px"><img class="fl" id="podParty" src="media/em-party.webp" alt="" style="--s:96px;left:50%;margin-left:-48px;top:-112px;z-index:2" width="100" height="100">
       <div class="pcol pc1"><span class="w" lang="en">Ragebait</span><div class="pbar">1</div></div>
       <div class="pcol pc2"><span class="w" lang="en">Peak</span><div class="pbar">2</div></div>
       <div class="pcol pc3"><span class="w" lang="en">Crashout</span><div class="pbar">3</div></div>
@@ -773,6 +817,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   </div>
 </section>
 
+<div class="bandwrap" aria-hidden="true"><div class="band dark"><div class="trk"><span>Gönn dir</span><img src="media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>Ehrenmann</span><img src="media/em-star.webp" alt="" width="44" height="44" loading="lazy"><span>wyld</span><img src="media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>atzig</span><img src="media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>fotzig</span><img src="media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>mausig</span><img src="media/em-pleading.webp" alt="" width="44" height="44" loading="lazy"><span>Crashout</span><img src="media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>Ragebait</span><img src="media/em-scream.webp" alt="" width="44" height="44" loading="lazy"><span>Gönn dir</span><img src="media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>Ehrenmann</span><img src="media/em-star.webp" alt="" width="44" height="44" loading="lazy"><span>wyld</span><img src="media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>atzig</span><img src="media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>fotzig</span><img src="media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>mausig</span><img src="media/em-pleading.webp" alt="" width="44" height="44" loading="lazy"><span>Crashout</span><img src="media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>Ragebait</span><img src="media/em-scream.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
 <!-- PRACTICE -->
 <section id="practice" data-name="Упражнения">
   <div class="wrap">
@@ -786,9 +831,11 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 
 
 
-<section class="plat" id="platform" data-name="Платформа">
+<section class="plat hasfl" id="platform" data-name="Платформа">
   <div class="wrap">
+    <img class="fl side" data-sp="-.25" src="media/em-sweat.webp" alt="" style="--s:120px;right:2%;top:30px" width="120" height="120">
     <h2 class="mega">В чате все смеются. А ты?</h2>
+    <div class="reacts" id="reacts" aria-hidden="true"></div>
     <p class="lede">Чат ожил. Кто-то кинул мем. Все пишут <span class="de" lang="de">isso</span> и ставят 😂. Ты ставишь 😂 на всякий случай. Потом копируешь шутку в переводчик. Переводчик выдаёт что-то про лошадь. Шутка уже не смешная. И ты снова смеёшься последним.</p>
     <p class="lede">Юмор живёт в живых фразах. В учебнике между Bürgeramt и Wetter для них места нет.</p>
     <div class="reveal rv">
@@ -844,8 +891,9 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   </div>
 </section>
 
-<section class="plat" id="exams" data-name="Экзамены">
+<section class="plat hasfl" id="exams" data-name="Экзамены">
   <div class="wrap">
+    <img class="fl side" data-sp=".25" src="media/em-pen.webp" alt="" style="--s:110px;right:2%;top:30px;--d:-3s" width="110" height="110">
     <h2 class="mega">На экзамене рука пишет как в чате</h2>
     <p class="lede">Месяцами переписываешься по-немецки. Hallo, vllt, Lg. Мозг привык. Экзамен. Письмо. Рука сама выводит Hallo и Lg внизу. А тон письма на экзамене приносит баллы. Или забирает.</p>
     <div class="warn rv"><svg class="ic"><use href="#i-pen-line"/></svg><div><b>Где это проверяют.</b> Goethe B1 Schreiben: Teil 1 письмо другу на <span class="de" lang="de">du</span>, Teil 3 официальное письмо. Тон (Register) входит в критерий Erfüllung, это баллы за выполнение задания. Даже <span class="de" lang="de">Hallo Frau Berger</span> в Teil 3 уже рискованно. Сокращения из чата тем более.</div></div>
@@ -888,7 +936,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
       <div class="pr best rv"><span class="badge">Выгоднее всего</span><h3>A0-C1</h3><ul><li>Обе платформы</li><li>В подарок платформа A0-A2 на украинском</li><li>Один платёж, доступ навсегда</li><li>Обновления бесплатно</li></ul><div class="price">30 €<s>40 €</s></div><a class="btn" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать A0-C1</a></div>
       <div class="pr rv"><h3>B1-C1</h3><ul><li>От B1 до C1</li><li>Gemini-гайды по темам экзаменов</li><li>Материалы по уровням</li></ul><div class="price">20 €</div><a class="btn" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Выбрать</a></div>
     </div>
-    <div class="ask">
+    <div class="ask"><img class="plane" id="plane" src="media/em-plane.webp" alt="" width="150" height="80">
       <div><h3>Остались вопросы?</h3><p class="txt" style="margin:0">Напиши в Telegram. Подскажу, с какой платформы начать.</p></div>
       <a class="btn ghost" href="https://t.me/stellasdeutsch" target="_blank" rel="noopener"><svg class="ic"><use href="#i-send"/></svg>Написать в Telegram</a>
     </div>
@@ -907,6 +955,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   <div class="wrap"><span>Stellas Deutsch · немецкий по-человечески</span><a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">Telegram @stellasdeutsch</a></div>
 </footer>
 <div class="dock" id="dock" aria-hidden="true"><b>Платформа A0-C1<br><span class="num">30 €</span> вместо 40 €</b><a class="btn" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener" tabindex="-1">Купить доступ</a></div>
+<!-- media used from JS: media/em-tipping.webp media/em-office.webp media/em-post.webp media/em-hearteyes.webp -->
 <script>
 function slangInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -981,14 +1030,17 @@ function slangInit(){
     {w:'Peak', full:'лучшее из лучшего', ru:'высшая точка, 10 из 10', ex:'Das Finale war Peak.', exru:'Финал был просто топ.', say:'Das Finale war Peak.', g:'year', i:'mountain-snow', place:2},
     {w:'Crashout', full:'сорваться', ru:'потерять самообладание, всерьёз или в шутку', ex:'Wenn mein Akku gleich ausgeht, geh ich Crashout.', exru:'Если батарейка сядет, я сорвусь.', say:'Wenn mein Akku gleich ausgeht, geh ich Crashout.', g:'year', i:'bomb', place:3}
   ];
+  var EM = {Digga:'victory', isso:'check', wyld:'partyface', 'Gönn dir':'coffee', Ehrenmann:'star', 'Läuft':'walk', moggen:'tipping', atzig:'sunglasses', fotzig:'fire', mausig:'pleading', Ragebait:'scream', Peak:'rocket', Crashout:'zap'};
+  function emo(w, sz){ sz = sz || 56; return EM[w] ? '<img class="emo" src="media/em-'+EM[w]+'.webp" alt="" loading="lazy" width="'+sz+'" height="'+sz+'" style="width:'+sz+'px;height:'+sz+'px">' : ''; }
   function byW(w){ return W.filter(function(x){ return x.w===w; })[0]; }
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
   function deHTML(s){ return '<span class="de" lang="de">'+s+'</span>'; }
 
   /* ---------- nav, progress, current ---------- */
   var secs = $$('main section[data-name]').filter(function(s){ return !s.classList.contains('hero'); });
+  var SI = {story:'messages-square', what:'scissors', why:'target', how:'type', order:'shuffle', words:'flame', mistakes:'triangle-alert', except:'shield-alert', sum:'layers', practice:'trophy', platform:'library', exams:'graduation-cap'};
   var list = $('#sheetList');
-  secs.forEach(function(s, i){ if(!s.id) s.id = 'sec'+i; var li = h('li'); li.innerHTML = '<a href="#'+s.id+'"><i>'+(i+1)+'</i>'+s.dataset.name+'</a>'; list.appendChild(li); });
+  secs.forEach(function(s, i){ if(!s.id) s.id = 'sec'+i; var li = h('li'); li.innerHTML = '<a href="#'+s.id+'"><i>'+(i+1)+'</i>'+s.dataset.name+(SI[s.id] ? '<svg class="ic" style="margin-left:auto;color:var(--peach)"><use href="#i-'+SI[s.id]+'"/></svg>' : '')+'</a>'; list.appendChild(li); });
   var sheet = $('#sheet'), mb = $('#menuB');
   function closeSheet(){ sheet.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }
   mb.addEventListener('click', function(){ var o = !sheet.classList.contains('open'); sheet.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); });
@@ -1007,7 +1059,7 @@ function slangInit(){
   /* ---------- route ---------- */
   var RD = {story:'5 сообщений и вечер', what:'чат-немецкий на диете', why:'где это живёт', how:'5 приёмов сокращений', order:'глагол на своём месте', words:'слова года и сленг', mistakes:'кому что писать', except:'подставы', sum:'шпаргалка на 30', practice:'10 заданий', platform:'340+ таких гайдов', exams:'экзамены внутри'};
   var route = $('#route');
-  secs.forEach(function(s, i){ if(s.classList.contains('outro')) return; var a = h('a','stop'); a.href = '#'+s.id; a.innerHTML = '<span class="n">'+(i+1)+'</span><b>'+s.dataset.name+'</b><small>'+(RD[s.id]||'')+'</small>'; route.appendChild(a); });
+  secs.forEach(function(s, i){ if(s.classList.contains('outro')) return; var a = h('a','stop'); a.href = '#'+s.id; a.innerHTML = '<span class="top2"><span class="n">'+(i+1)+'</span>'+(SI[s.id] ? '<svg class="ic si"><use href="#i-'+SI[s.id]+'"/></svg>' : '')+'</span><b>'+s.dataset.name+'</b><small>'+(RD[s.id]||'')+'</small>'; route.appendChild(a); });
   if(G){
     G.fromTo('#rfill', {scaleX:0}, {scaleX:1, ease:'none', scrollTrigger:{trigger:'#route', start:'top 85%', end:'bottom 45%', scrub:true}});
     G.from('#route .stop', {y:30, rotation:-3, duration:.6, ease:'back.out(2)', stagger:.06, scrollTrigger:{trigger:'#route', start:'top 85%', once:true}});
@@ -1137,7 +1189,7 @@ function slangInit(){
   function flips(host, items){
     items.forEach(function(it){
       var b = h('div','fc'); b.tabIndex = 0; b.setAttribute('role','button'); b.setAttribute('aria-label','Карточка '+it.w+', перевернуть');
-      b.innerHTML = '<div class="in"><div class="fa"><b lang="de">'+it.w+'</b><small>'+ic('rotate-ccw')+'Что значит?</small></div>'+
+      b.innerHTML = '<div class="in"><div class="fa">'+emo(it.w)+'<b lang="de">'+it.w+'</b><small>'+ic('rotate-ccw')+'Что значит?</small></div>'+
         '<div class="fb"><b>'+cap(it.full)+'</b><span class="ru">'+cap(it.ru)+'</span><span class="de" lang="de">'+it.ex+'</span><span class="ru">'+it.exru+'</span>'+sayBtn(it.say)+'</div></div>';
       function tg(){ b.classList.toggle('on'); }
       b.addEventListener('click', function(e){ if(e.target.closest('.say')) return; tg(); });
@@ -1190,7 +1242,7 @@ function slangInit(){
   /* ---------- podium ---------- */
   var pd = $('#pdesc');
   W.filter(function(x){ return x.g==='year'; }).forEach(function(it){
-    pd.appendChild(h('div','card rv','<span class="ibox">'+ic(it.i)+'</span><h3><span class="num">'+it.place+'.</span> <span lang="en">'+it.w+'</span></h3><p>'+cap(it.full)+'. '+cap(it.ru)+'.</p><p style="margin-top:10px">'+deHTML(it.ex)+'</p><p class="ru">'+it.exru+' '+sayBtn(it.say)+'</p>'));
+    pd.appendChild(h('div','card rv','<div class="pic">'+emo(it.w,104)+'</div><h3><span class="num">'+it.place+'.</span> <span lang="en">'+it.w+'</span></h3><p>'+cap(it.full)+'. '+cap(it.ru)+'.</p><p style="margin-top:10px">'+deHTML(it.ex)+'</p><p class="ru">'+it.exru+' '+sayBtn(it.say)+'</p>'));
   });
   if(G) G.from('#pod .pbar', {scaleY:.15, duration:1, ease:'elastic.out(1,.55)', stagger:{each:.15, from:'end'}, scrollTrigger:{trigger:'#pod', start:'top 80%', once:true}});
 
@@ -1208,20 +1260,21 @@ function slangInit(){
    ['mausig','Милый, ласковый, уютный. Подходит человеку, спальне, мягкому шарфу и коту.']].forEach(function(t, i){
     var it = byW(t[0]), b = h('button','card');
     b.type = 'button'; b.setAttribute('aria-pressed', i===2);
-    b.innerHTML = '<span class="ibox">'+ic(it.i)+'</span><h3 lang="de">'+it.w+'</h3><p>'+t[1]+'</p><p style="margin-top:10px">'+deHTML(it.ex)+' <span class="ru">'+it.exru+'</span></p><div style="margin-top:10px">'+sayBtn(it.say)+'</div>';
+    b.innerHTML = '<div class="pic">'+emo(it.w,104)+'</div><h3 lang="de">'+it.w+'</h3><p>'+t[1]+'</p><p style="margin-top:10px">'+deHTML(it.ex)+' <span class="ru">'+it.exru+'</span></p><div style="margin-top:10px">'+sayBtn(it.say)+'</div>';
     b.onclick = function(e){ if(e.target.closest('.say')) return; $$('.card', tri).forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); if(G) G.fromTo(b, {scale:.95}, {scale:1, duration:.6, ease:'elastic.out(1,.4)'}); };
     tri.appendChild(b);
   });
   if(G) G.from('#tri .card', {y:50, rotation:function(i){ return [-6,0,6][i]; }, duration:.7, ease:'back.out(2)', stagger:.12, scrollTrigger:{trigger:'#tri', start:'top 85%', once:true}});
 
   /* ---------- recipients ---------- */
+  var RIMG = ['heart','heart','hearteyes','office'];
   var REC = [['Подруге','hdl','Hab dich lieb. Дружеская любовь. Подругам, друзьям, семье.'],['Маме','hdl','Тоже hdl. Семья получает дружескую версию.'],['Тому, кто нравится','ild','Ich liebe dich. Романтика. Пишешь это, значит всё серьёзно.'],['Коллеге','bb','Никакой любви. bb или ak. Ну, а мало ли что он подумает.']];
   var rec = $('#rec'), ro = $('#recout');
   REC.forEach(function(r, i){ var b = h('button','chip',r[0]); b.type='button'; b.onclick = function(){ pickRec(i); }; rec.appendChild(b); });
   function pickRec(i){
     var r = REC[i]; $$('.chip', rec).forEach(function(b, k){ b.setAttribute('aria-pressed', k===i); });
-    ro.innerHTML = '<span class="big" lang="de">'+r[1]+'</span><span class="txt">'+r[2]+'</span>';
-    if(G) G.from('#recout .big', {scale:.4, rotation:-15, duration:.7, ease:'elastic.out(1,.45)'});
+    ro.innerHTML = '<img class="rimg" src="media/em-'+RIMG[i]+'.webp" alt="" width="64" height="64"><span class="big" lang="de">'+r[1]+'</span><span class="txt">'+r[2]+'</span>';
+    if(G) G.from('#recout .big, #recout .rimg', {scale:.4, rotation:-15, duration:.7, ease:'elastic.out(1,.45)'});
   }
   pickRec(0);
 
@@ -1231,7 +1284,7 @@ function slangInit(){
   function fclear(){ ftm.forEach(clearTimeout); ftm = []; fn.forEach(function(x){ x.classList.remove('lit'); }); }
   function frun(){
     fclear(); var f = FL[fi % FL.length]; fi++;
-    fmsg.innerHTML = ic(f.ok ? 'message-square-heart' : 'mail')+'<span lang="de">'+f.m+'</span>';
+    fmsg.innerHTML = '<img class="emo" src="media/em-'+(f.ok ? 'loveyou' : 'post')+'.webp" alt="" width="28" height="28">'+'<span lang="de">'+f.m+'</span>';
     if(G) G.from(fmsg, {x:-30, duration:.5, ease:'back.out(2)'});
     f.path.forEach(function(n, k){ ftm.push(setTimeout(function(){ fn[n].classList.add('lit'); }, 700*(k+1))); });
     ftm.push(setTimeout(function(){ if(fon) frun(); }, 700*(f.path.length+1)+2400));
@@ -1247,11 +1300,11 @@ function slangInit(){
   }
 
   /* ---------- cheat table ---------- */
-  var TABS = [['all','Все 30'],['abbr','Сокращения'],['en','Английские'],['slang','Сленг'],['year','Слова года']];
+  var TABS = [['all','Все 30','layers'],['abbr','Сокращения','scissors'],['en','Английские','globe'],['slang','Сленг','hand'],['year','Слова года','trophy']];
   var tabs = $('#tabs'), tbl = $('#tbl');
   tbl.innerHTML = '<div class="tr h"><span>Слово</span><span>Полностью</span><span>Значение</span><span>Пример</span><span></span></div>' +
     W.map(function(it){ return '<div class="tr" data-g="'+it.g+'"><span class="w" lang="de">'+it.w+'</span><span class="x" lang="de">'+it.full+'</span><span class="x">'+it.ru+'</span><span class="x"><span lang="de">'+it.ex+'</span><span class="ru">'+it.exru+'</span></span>'+sayBtn(it.say)+'</div>'; }).join('');
-  TABS.forEach(function(t, i){ var b = h('button','chip',t[1]); b.type='button'; b.setAttribute('aria-pressed', i===0); b.onclick = function(){
+  TABS.forEach(function(t, i){ var b = h('button','chip',ic(t[2])+'&nbsp;'+t[1]); b.type='button'; b.setAttribute('aria-pressed', i===0); b.onclick = function(){
     $$('.chip', tabs).forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
     var vis = [];
     $$('.tr:not(.h)', tbl).forEach(function(r){ var on = t[0]==='all' || r.dataset.g===t[0]; r.hidden = !on; if(on) vis.push(r); });
@@ -1286,7 +1339,8 @@ function slangInit(){
     if(G && !ok) G.fromTo(box, {x:-8}, {x:0, duration:.5, ease:'elastic.out(1.2,.25)'});
   }
   function renderEx(box, e, idx, counted){
-    var head = '<div class="xh">'+(idx!=null ? '<i>'+(idx+1)+'</i>' : ic('target'))+(counted ? 'Задание '+(idx+1)+' из '+total : 'Мини-проверка')+'</div><p class="qq">'+e.q+'</p>';
+    var TI = {mc:'mouse-pointer-click', 'in':'pen-line', pairs:'merge', order:'shuffle'};
+    var head = '<div class="xh">'+(idx!=null ? '<i>'+(idx+1)+'</i>' : ic('target'))+ic(TI[e.type])+(counted ? 'Задание '+(idx+1)+' из '+total : 'Мини-проверка')+'</div><p class="qq">'+e.q+'</p>';
     function done(ok){ if(counted && !(idx in score)){ score[idx] = ok; upScore(); } }
     if(e.type==='mc'){
       box.innerHTML = head+'<div class="opts">'+e.o.map(function(o,i){ return '<button class="opt" type="button" data-i="'+i+'" lang="de">'+o+'</button>'; }).join('')+'</div><div class="xfb"></div>';
@@ -1358,6 +1412,45 @@ function slangInit(){
     new IntersectionObserver(function(es){ es.forEach(function(en){ pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); }); }).observe($('.hero'));
     new IntersectionObserver(function(es){ es.forEach(function(en){ atPrice = en.isIntersecting; upd(); }); }).observe(price);
   }
+
+
+  /* ---------- visuals: floats, bands, reactions, plane ---------- */
+  if(G){
+    $$('.fl[data-sp]').forEach(function(f){
+      var sp = +f.dataset.sp;
+      G.fromTo(f, {y:-sp*90, rotation:-sp*14}, {y:sp*90, rotation:sp*14, ease:'none', scrollTrigger:{trigger:f.parentNode, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+    $$('.band .trk').forEach(function(t, i){
+      var tw = G.fromTo(t, {xPercent: i%2 ? -50 : 0}, {xPercent: i%2 ? 0 : -50, repeat:-1, ease:'none', duration:28});
+      var band = t.parentNode;
+      ScrollTrigger.create({trigger:band, start:'top bottom', end:'bottom top', onToggle:function(st){ st.isActive ? tw.play() : tw.pause(); }, onUpdate:function(st){
+        var v = G.utils.clamp(-8, 8, st.getVelocity()/300);
+        G.to(tw, {timeScale: 1 + Math.abs(v)*.6, duration:.3, overwrite:true}); G.to(band, {skewX: -v, duration:.4, overwrite:'auto'});
+      }});
+    });
+    ScrollTrigger.batch('.pic img, .stem', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {scale:.3, rotation:-25, duration:.9, ease:'elastic.out(1,.45)', stagger:.1}); }});
+    var party = $('#podParty');
+    if(party) G.from(party, {scale:.2, y:60, rotation:-40, duration:1.1, ease:'elastic.out(1,.4)', scrollTrigger:{trigger:'#pod', start:'top 80%', once:true}});
+    var plane = $('#plane');
+    if(plane) G.fromTo(plane, {x:-innerWidth*.8, y:160, rotation:-25}, {x:0, y:0, rotation:6, ease:'power1.out', scrollTrigger:{trigger:'.ask', start:'top 95%', end:'top 45%', scrub:true}});
+  }
+  var REA = ['heart','fire','loveyou','starstruck','partyface'];
+  function reactBurst(host, n, fromEl){
+    if(!G || !host) return;
+    var hr = host.getBoundingClientRect(), fr = (fromEl || host).getBoundingClientRect();
+    for(var k=0;k<n;k++){
+      var im = h('img','react'); im.src = 'media/em-'+REA[k % REA.length]+'.webp'; im.alt = '';
+      im.style.left = (fr.left - hr.left + fr.width*Math.random()) + 'px'; im.style.top = (fr.top - hr.top + fr.height/2) + 'px';
+      host.appendChild(im);
+      G.fromTo(im, {scale:.3, y:0, x:0, rotation:0}, {scale:1, y:-G.utils.random(120,220), x:G.utils.random(-60,60), rotation:G.utils.random(-40,40), opacity:0, duration:G.utils.random(1.6,2.4), delay:k*.12, ease:'power1.out', onComplete:(function(el){ return function(){ el.parentNode && el.parentNode.removeChild(el); }; })(im)});
+    }
+  }
+  var phw = $('#phwrap'), rOn = false, rT = null;
+  function heroReacts(){ if(!rOn) return; var last = $$('#chat .bub'); if(last.length >= 4) reactBurst(phw, 5, last[3]); rT = setTimeout(heroReacts, 4200); }
+  whenVisible(phw, function(){ if(!rOn){ rOn = true; rT = setTimeout(heroReacts, 4800); } }, function(){ rOn = false; clearTimeout(rT); });
+  var rx = $('#reacts'), xOn = false, xT = null;
+  function adReacts(){ if(!xOn) return; reactBurst(rx.parentNode, 6, rx.parentNode.querySelector('h2')); xT = setTimeout(adReacts, 3800); }
+  if(rx) whenVisible(rx.parentNode, function(){ if(!xOn){ xOn = true; adReacts(); } }, function(){ xOn = false; clearTimeout(xT); }, .2);
 
   /* ---------- reveals and headings ---------- */
   if(G){
