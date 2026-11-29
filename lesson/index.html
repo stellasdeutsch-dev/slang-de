@@ -360,6 +360,137 @@ html.gs .band .trk{animation:none}
 @media(min-width:700px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding-right:140px}.fl.side{right:0!important;top:10px!important}}
 @media(min-width:1320px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding-right:0}.fl.side{right:-118px!important;width:104px}}
 @media (prefers-reduced-motion: reduce){.fl{animation:none}.band .trk{animation:none}}
+
+/* ===== EAZYMARKET-like layer ===== */
+body{background:#0b0b0b}
+img[src*="em-"]{filter:grayscale(1) contrast(1.08) brightness(1.05)}
+.dim{color:#8e8e8e}
+section>.wrap>h2.mega,section>.wrap>.lede{text-align:center}
+section>.wrap>.lede{margin-left:auto;margin-right:auto}
+/* header */
+.top{background:rgba(11,11,11,.95)}
+.top .wrap{justify-content:flex-start;gap:16px}
+.menu-b{width:44px;padding:0;justify-content:center;background:transparent}
+.menu-b .ic{width:26px;height:26px}
+.menu-b .mt{display:none}
+.menu-b:hover{background:var(--card2);color:var(--peach)}
+.logo{gap:0;letter-spacing:.12em;font-size:17px}
+.logo b{font-weight:700;color:#e9e9e9}
+.logo span{font-weight:400;color:#8e8e8e}
+.hsub{margin-left:auto;display:none;flex-direction:column;align-items:flex-end;font-size:12px;line-height:1.35;color:#8e8e8e;text-align:right}
+.hsub #cur{display:block;color:#bdbdbd}
+@media(min-width:760px){.hsub{display:flex}}
+.cur{display:block}
+/* hero panel */
+.hero{padding:18px 0 40px}
+.hero .wrap{display:block}
+.hpanel{position:relative;border-radius:34px;overflow:hidden;background:#0d0d0d;border:1px solid #1d1d1d;padding:30px 16px 16px}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hpanel:before,.tpanel:before{content:"";position:absolute;inset:0;background:rgba(6,6,6,.38);z-index:0}
+.hgrid{position:relative;z-index:1;display:grid;gap:16px;justify-items:center;text-align:center}
+.hsplit{font-size:clamp(46px,12.5vw,84px);line-height:.98;color:#f1f1f1}
+.hsplit .hL,.hsplit .hR{display:block}
+.hsplit .pc{color:var(--peach)}
+.hphoto{width:min(300px,78%);height:auto;margin:4px 0 -40px;position:relative;z-index:0}
+.hA{display:flex;align-items:center;gap:16px;text-align:left;max-width:420px;position:relative;z-index:2}
+.hA p{margin:0;color:#cfcfcf;font-size:15.5px;line-height:1.45}
+.hA p b{color:#fff}
+.play{width:78px;height:78px;border-radius:50%;background:var(--peach);color:#1b1208;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:scale .25s,background .25s}
+.play .ic{width:30px;height:30px}
+.play:hover{scale:1.07;background:var(--peach2)}
+.hB{position:relative;z-index:2;width:100%;display:flex;justify-content:center}
+.hB .btn{width:100%;max-width:340px}
+.hcards{position:relative;z-index:2;display:grid;gap:10px;margin-top:22px}
+.hc{background:rgba(22,22,22,.94);border:1px solid #2a2a2a;border-radius:18px;padding:20px 18px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;transition:border-color .25s,translate .25s}
+.hc:hover{border-color:#3d3d3d;translate:0 -3px}
+@media(min-width:700px){.hcards{grid-template-columns:repeat(3,1fr)}}
+.hc b{font-size:17px;line-height:1.3;position:relative;z-index:1}
+.hc i{position:absolute;right:12px;bottom:-10px;font:700 60px/1 var(--f-head);color:#2b2b2b;font-style:normal}
+@media(min-width:960px){
+  .hero{padding:24px 0 60px}
+  .hpanel{padding:50px 52px 30px}
+  .hgrid{grid-template-columns:1fr minmax(320px,380px) 1fr;grid-template-rows:auto auto 1fr;column-gap:22px;row-gap:26px;justify-items:stretch;text-align:left;align-items:start}
+  .hsplit{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr minmax(320px,380px) 1fr;column-gap:22px;position:relative;z-index:2;margin-top:20px}
+  .hsplit .hL,.hsplit .hR{font-size:clamp(56px,5.6vw,84px)}
+  .hsplit .hL{grid-column:1;justify-self:end}
+  .hsplit .hR{grid-column:3}
+  .hphoto{grid-column:2;grid-row:1/4;align-self:end;width:100%;margin:0 0 -170px}
+  .hA{grid-column:1;grid-row:2;justify-self:end;width:100%;max-width:400px}
+  .hB{grid-column:3;grid-row:2;justify-content:flex-start}
+  .hB .btn{width:auto;min-width:300px}
+  .hcards{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;padding:0 4%}
+}
+/* task (what) */
+.task{display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.task{grid-template-columns:380px 1fr;gap:56px}}
+.taskR h2.mega,.taskR .lede{text-align:left}
+.kpis{display:flex;flex-wrap:wrap;gap:22px 40px;margin-top:22px}
+.kpis>div{display:flex;flex-direction:column}
+.kpis .num{font-size:clamp(44px,8vw,68px);line-height:1;color:#f1f1f1}
+.kpis small{color:var(--mute);font-size:14px;margin-top:4px}
+/* bg section */
+.bgsec{overflow:hidden}
+.secbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bgsec:before{content:"";position:absolute;inset:0;background:rgba(8,8,8,.55);z-index:0}
+/* orbit composition */
+.feat{display:flex;gap:12px;align-items:flex-start;background:rgba(23,23,23,.92);border:1px solid var(--line);border-radius:var(--r2);padding:16px;transition:border-color .2s,translate .2s}
+.feat:hover{border-color:var(--line2);translate:0 -2px}
+.feat .ibox{margin:0;width:42px;height:42px;border-radius:12px;color:var(--tg)}
+.feat b{display:block;font-size:17px;margin-bottom:3px}
+.feat span{color:var(--mute);font-size:14.5px}
+.orb{display:grid;gap:14px;margin-top:30px}
+.orb .side{display:grid;gap:14px}
+@media(min-width:1000px){.orb{grid-template-columns:1fr 340px 1fr;align-items:center;gap:24px}.orb .side:last-child .feat{flex-direction:row-reverse;text-align:right}}
+.core2{width:280px;height:280px;margin:10px auto;border-radius:50%;border:1px dashed #3a3a3a;position:relative;display:flex;align-items:center;justify-content:center;order:-1}
+@media(min-width:1000px){.core2{order:0;width:320px;height:320px}}
+.core2:before{content:"";position:absolute;inset:30px;border-radius:50%;background:#121212;border:1px solid #232323}
+.cphone{position:relative;width:120px;height:auto;rotate:-12deg}
+.ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.ring img{position:absolute;top:-26px;left:50%;width:84px;height:auto;margin-left:-42px;animation:spin 22s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 12px;margin:34px 0 40px}
+.swave{display:none}
+@media(min-width:900px){
+  .steps{grid-template-columns:repeat(5,1fr);gap:10px}
+  .swave{display:block;position:absolute;left:0;right:0;top:46px;width:100%;height:120px;z-index:0}
+  .swave path{fill:none;stroke:#444;stroke-width:2;stroke-dasharray:6 9;vector-effect:non-scaling-stroke}
+  .stp:nth-of-type(2n){margin-top:60px}
+}
+.stp{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stp:last-of-type{grid-column:1/-1}
+@media(min-width:900px){.stp:last-of-type{grid-column:auto}}
+.sim{width:134px;height:134px;border-radius:26px;background:#141414;border:1px solid #272727;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:10px;transition:translate .25s,border-color .25s}
+.stp:hover .sim{translate:0 -4px;border-color:var(--peach)}
+.sim img{width:98px;height:98px;object-fit:contain}
+.sim i{position:absolute;right:-10px;top:-10px;width:36px;height:36px;border-radius:50%;background:var(--peach);color:#1b1208;font:700 15px/1 var(--f-head);display:flex;align-items:center;justify-content:center;font-style:normal}
+.stp b{font-size:16px;line-height:1.25}
+.stp small{color:var(--mute);font-size:14px}
+/* side floats with centered headings */
+@media(min-width:700px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding:0 150px}}
+@media(min-width:1320px){.hasfl .wrap>h2.mega,.hasfl .wrap>.lede{padding:0}}
+/* thanks */
+.thanks{padding-top:40px}
+.tpanel{position:relative;border-radius:34px;overflow:hidden;border:1px solid #1d1d1d;padding:34px 16px}
+.tgrid{position:relative;z-index:1;display:grid;gap:18px;align-items:center}
+@media(min-width:960px){.tgrid{grid-template-columns:280px 1fr 280px;gap:30px}.tpanel{padding:56px 44px}}
+.tcard{background:rgba(20,20,20,.92);border:1px solid #2a2a2a;border-radius:26px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:border-color .25s,translate .25s}
+.tcard:hover{border-color:#3d3d3d;translate:0 -3px}
+.tcard .tobj{width:120px;height:auto;margin-bottom:6px}
+.tcard b{font-size:18px}
+.tcard>span{color:var(--mute);font-size:14.5px}
+.tph{padding:0;overflow:hidden;background:#141414}
+.tph img{width:100%;height:auto;display:block}
+.tmid{text-align:center}
+.tmid h2.mega{font-size:clamp(40px,4.6vw,64px)}
+.tmid .lede{text-align:center}
+.tmid .btn{margin-top:16px}
+.tgt{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;transition:color .2s}
+.tgt:hover{color:var(--tg)}
+.tgi{width:42px;height:42px;border-radius:12px;background:var(--tg);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:scale .2s}
+.tgt:hover .tgi{scale:1.08}
+
+@media (prefers-reduced-motion: reduce){.ring,.ring img,.badge svg{animation:none!important}}
 /* reveal fallback */
 .rv{transition:translate .7s cubic-bezier(.2,.8,.2,1)}
 html:not(.gs) .rv:not(.in){translate:0 26px}
@@ -452,9 +583,9 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </svg>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30">STELLAS</a>
-    <span class="cur" id="cur">Начало</span>
-    <button class="menu-b" id="menuB" type="button" aria-expanded="false" aria-controls="sheet"><svg class="ic"><use href="#i-menu"/></svg>Разделы</button>
+    <button class="menu-b" id="menuB" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Разделы"><svg class="ic"><use href="#i-menu"/></svg><span class="mt">Разделы</span></button>
+    <a class="logo" href="#top"><b>STELLAS</b><span>DEUTSCH</span></a>
+    <span class="hsub"><span>Гайд по немецкому сленгу</span><span id="cur">Начало</span></span>
   </div>
   <i class="prog" id="prog"></i>
 </header>
@@ -466,33 +597,22 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 <!-- HERO -->
 <section class="hero" data-name="Начало">
   <div class="wrap">
-    <div>
-      <h1 class="mega" id="h1">Немецкий в чатах: <span class="pc">ka, vllt</span> и Digga</h1>
-      <p class="lede">Немцы в переписке ленивые. Режут буквы. Меняют слоги на цифры. Тащат английский без перевода. Разбираем <b>30 слов и сокращений</b>, чтобы ты понимал чат с первого сообщения.</p>
-      <div class="row">
-        <a class="btn big" href="#story">Начать разбор <svg class="ic"><use href="#i-arrow-down"/></svg></a>
-        
-        <a class="btn ghost big" href="#practice">Сразу к упражнениям</a>
+    <div class="hpanel">
+      <img class="hbg" src="../media/bg-room.webp" alt="" width="1280" height="720">
+      <div class="hgrid">
+        <h1 class="mega hsplit" id="h1"><span class="hL">Немецкий <br>в чатах</span> <span class="hR"><span class="pc">ka, vllt</span> <br>и Digga</span></h1>
+        <img class="hphoto" src="../media/shyngys-hero.webp" alt="Шынгыс, автор гайда" width="655" height="922">
+        <div class="hA"><p>Сленг из немецких чатов: <b>30 слов</b>, озвучка и <b>10 заданий</b>.</p><a class="play" href="#story" aria-label="Начать разбор"><svg class="ic"><use href="#i-arrow-down"/></svg></a></div>
+        <div class="hB"><a class="btn big" href="#story">Начать разбор</a></div>
       </div>
-      <div class="stats">
-        <div class="stat"><span class="num" data-count="30">30</span><span>слов и сокращений</span></div>
-        <div class="stat"><span class="num" data-count="10">10</span><span>упражнений с разбором</span></div>
-        <div class="stat"><span class="num" data-count="12">12</span><span>минут чтения</span></div>
-      </div>
-    </div>
-    <div class="phwrap" id="phwrap">
-      <img class="fl" data-sp="-.3" src="../media/em-rolling.webp" alt="" style="--s:100px;left:-46px;top:-64px" width="110" height="110">
-      <img class="fl" data-sp=".5" src="../media/em-thinking.webp" alt="" style="--s:92px;right:-10px;top:38%;--d:-2s" width="92" height="92">
-      <img class="fl" data-sp="-.4" src="../media/em-point.webp" alt="" style="--s:84px;left:-6px;bottom:-24px;--d:-4s" width="84" height="84">
-      <div class="phone">
-        <div class="chat-h"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Kurs B1 · Gruppe</b><small>Lena, Max, Jonas и ты</small></div></div>
-        <div class="chat" id="chat"></div>
-        <button class="trb" id="trb" type="button"><svg class="ic"><use href="#i-eye"/></svg><span>Показать перевод</span></button>
+      <div class="hcards">
+        <div class="hc"><b>Буквы режут: <span lang="de">ka, vllt, gn8</span></b><i>01</i></div>
+        <div class="hc"><b>Английский без визы: <span lang="en">btw, idk</span></b><i>02</i></div>
+        <div class="hc"><b>Новые слова каждый год: <span lang="en">Peak</span></b><i>03</i></div>
       </div>
     </div>
   </div>
 </section>
-
 <div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>ka</span><img src="../media/em-sweat.webp" alt="" width="44" height="44" loading="lazy"><span>vllt</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>gn8</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>Digga</span><img src="../media/em-victory.webp" alt="" width="44" height="44" loading="lazy"><span>isso</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>hdl</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>btw</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>Läuft</span><img src="../media/em-walk.webp" alt="" width="44" height="44" loading="lazy"><span>Peak</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>tdm</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>ka</span><img src="../media/em-sweat.webp" alt="" width="44" height="44" loading="lazy"><span>vllt</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>gn8</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>Digga</span><img src="../media/em-victory.webp" alt="" width="44" height="44" loading="lazy"><span>isso</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>hdl</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>btw</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>Läuft</span><img src="../media/em-walk.webp" alt="" width="44" height="44" loading="lazy"><span>Peak</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>tdm</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
 <!-- STORY -->
 <section id="story" data-name="История">
@@ -521,39 +641,54 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </section>
 
 <!-- WHAT -->
-<section id="what" class="hasfl" data-name="Что это">
+<section id="what" data-name="Что это">
   <div class="wrap">
-    <h2 class="mega">Что это вообще такое</h2>
-    <p class="lede">Чат-немецкий это обычный немецкий на диете. Буквы режут. Слоги меняют на цифры. Английский заходит без визы. <b>Грамматика остаётся.</b> Порядок слов тоже. Это важно, вернёмся к этому.</p>
+    <div class="task">
+      <div class="phwrap" id="phwrap">
+        <div class="phone">
+          <div class="chat-h"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Kurs B1 · Gruppe</b><small>Lena, Max, Jonas и ты</small></div></div>
+          <div class="chat" id="chat"></div>
+          <button class="trb" id="trb" type="button"><svg class="ic"><use href="#i-eye"/></svg><span>Показать перевод</span></button>
+        </div>
+      </div>
+      <div class="taskR">
+        <h2 class="mega">Что это вообще такое</h2>
+        <p class="lede">Чат-немецкий это обычный немецкий <b>на диете</b>. Буквы режут. Слоги меняют на цифры. Английский заходит без визы.</p>
+        <p class="lede"><b>Грамматика остаётся.</b> Порядок слов тоже. Жми на любое сообщение в телефоне, и оно прозвучит полностью.</p>
+        <div class="kpis">
+          <div><span class="num" data-count="30">30</span><small>слов и сокращений</small></div>
+          <div><span class="num" data-count="10">10</span><small>заданий с разбором</small></div>
+          <div><span class="num" data-count="12">12</span><small>минут чтения</small></div>
+        </div>
+      </div>
+    </div>
     <div class="sp"></div>
-    <img class="fl side" data-sp=".25" src="../media/em-detective.webp" alt="" style="--s:120px;right:2%;top:40px" width="120" height="120">
     <div class="comp" id="comp0">
       <div class="cw" id="cw0" aria-label="keine Ahnung превращается в ka"></div>
       <div class="csteps" id="cs0"><i>1. Фраза</i><i>2. Режем</i><i>3. Склеиваем</i></div>
       <p class="cres" id="cr0"><span class="de" lang="de">keine Ahnung</span> превращается в <b>ka</b>. Без понятия. По-нашему хз. Читается как <b>кайне анунг</b>, пишется в два касания.</p>
     </div>
-    <div class="sp"></div>
-    <div class="grid g3">
-      <div class="card rel rv"><div class="pic"><img src="../media/em-stopwatch.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Экономия</h3><p>Из фразы остаются первые буквы или скелет из согласных. Остальное в мусор.</p><span class="ghostn">01</span></div>
-      <div class="card rel rv"><div class="pic"><img src="../media/em-map.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Английский</h3><p><span class="de" lang="en">btw, idk, brb</span>. Их даже не переводят. Немцы сами так пишут.</p><span class="ghostn">02</span></div>
-      <div class="card rel rv"><div class="pic"><img src="../media/em-starstruck.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Новые слова</h3><p>Каждый год появляется слово года. Через год половина из них уже кринж.</p><span class="ghostn">03</span></div>
-    </div>
   </div>
 </section>
 
 <!-- WHY -->
-<section id="why" data-name="Зачем">
+<section id="why" class="bgsec" data-name="Зачем">
+  <img class="secbg" src="../media/bg-room-blur.webp" alt="" width="960" height="540" loading="lazy">
   <div class="wrap">
     <h2 class="mega">Зачем тебе это</h2>
     <p class="lede">Учебник учит писать письмо в Bürgeramt. Друзья пишут <span class="de" lang="de">vllt</span> и <span class="de" lang="de">ka</span>. Понимаешь только первое, значит понимаешь половину Германии.</p>
-    <div class="sp"></div>
-    <div class="grid g4">
-      <div class="card rv"><div class="pic"><img src="../media/em-speech.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Групповые чаты</h3><p>Курс, работа, родители из Kita. Тебя отметили. Понятно, что надо ответить. Знать бы на что.</p></div>
-      <div class="card rv"><div class="pic"><img src="../media/em-eyes.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Комменты и сторис</h3><p>Под рилсом пишут <span class="de" lang="en">Peak</span>. Пик чего? Горы? Карьеры?</p></div>
-      <div class="card rv"><div class="pic"><img src="../media/em-loveyou.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Друзья и свидания</h3><p><span class="de" lang="de">hdl</span> от подруги и <span class="de" lang="de">ild</span> от человека, который тебе нравится. Разница огромная. Очень.</p></div>
-      <div class="card rv"><div class="pic"><img src="../media/em-cinema.webp" alt="" width="112" height="112" loading="lazy"></div><h3>Сериалы и стримы</h3><p><span class="de" lang="de">Digga</span> звучит в каждом втором немецком видео. Субтитры его не спасают.</p></div>
+    <div class="orb">
+      <div class="side">
+        <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-messages-square"/></svg></span><div><b>Групповые чаты</b><span>Курс, работа, родители из Kita. Тебя отметили. Понятно, что надо ответить. Знать бы на что.</span></div></div>
+        <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-message-square-heart"/></svg></span><div><b>Комменты и сторис</b><span>Под рилсом пишут <span lang="en">Peak</span>. Пик чего? Горы? Карьеры?</span></div></div>
+      </div>
+      <div class="core2" aria-hidden="true"><div class="ring"><img src="../media/obj-bubble.webp" alt="" width="279" height="216" loading="lazy"></div><img class="cphone" src="../media/obj-phone.webp" alt="" width="177" height="214" loading="lazy"></div>
+      <div class="side">
+        <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-heart-handshake"/></svg></span><div><b>Друзья и свидания</b><span><span lang="de">hdl</span> от подруги и <span lang="de">ild</span> от того, кто нравится. Разница огромная. Очень.</span></div></div>
+        <div class="feat rv"><span class="ibox"><svg class="ic"><use href="#i-tv"/></svg></span><div><b>Сериалы и стримы</b><span><span lang="de">Digga</span> звучит в каждом втором немецком видео. Субтитры его не спасают.</span></div></div>
+      </div>
     </div>
-    <div class="warn rv"><img class="emo" src="../media/em-light.webp" alt="" style="width:44px;height:44px" loading="lazy"><div><b>Где это нахрен не нужно.</b> Письмо в ведомство, Vermieter, школа ребёнка, работа, экзамен. Там полные слова и <span class="de" lang="de">Sie</span>. Об этом отдельный блок ниже.</div></div>
+    <div class="warn rv"><svg class="ic"><use href="#i-shield-alert"/></svg><div><b>Где это нахрен не нужно.</b> Письмо в ведомство, Vermieter, школа ребёнка, работа, экзамен. Там полные слова и <span class="de" lang="de">Sie</span>. Об этом отдельный блок ниже.</div></div>
   </div>
 </section>
 
@@ -562,6 +697,14 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   <div class="wrap">
     <h2 class="mega">Как это собирается</h2>
     <p class="lede">Пять приёмов. Поймёшь их, и любое новое сокращение расшифруешь сам. Без словаря.</p>
+    <div class="steps" id="steps">
+      <svg class="swave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70,40 C150,0 210,110 300,80 S440,0 500,40 S650,120 700,80 S860,0 930,40"/></svg>
+      <a class="stp" href="#m1"><span class="sim"><img src="../media/obj-magnifier.webp" alt="" width="227" height="181" loading="lazy"><i>01</i></span><b>Первые буквы</b><small lang="de">ka, hdl, bb</small></a>
+      <a class="stp" href="#m2"><span class="sim"><img src="../media/obj-scissors.webp" alt="" width="242" height="200" loading="lazy"><i>02</i></span><b>Скелет без гласных</b><small lang="de">vllt, tdm</small></a>
+      <a class="stp" href="#m3"><span class="sim"><img src="../media/obj-megaphone.webp" alt="" width="281" height="193" loading="lazy"><i>03</i></span><b>Цифра вслух</b><small lang="de">gn8</small></a>
+      <a class="stp" href="#m4"><span class="sim"><img src="../media/obj-stopwatch.webp" alt="" width="182" height="240" loading="lazy"><i>04</i></span><b>Обрезка хвоста</b><small lang="de">bissi, bissl</small></a>
+      <a class="stp" href="#fc-en"><span class="sim"><img src="../media/obj-globe.webp" alt="" width="182" height="233" loading="lazy"><i>05</i></span><b>Английский как есть</b><small lang="en">btw, idk</small></a>
+    </div>
     <div class="legend"><span><i style="background:var(--kl)"></i>буквы, которые остаются</span><span><i style="background:var(--end)"></i>окончания</span><span><i style="background:var(--der)"></i>der</span><span><i style="background:var(--die)"></i>die</span><span><i style="background:var(--das)"></i>das</span><span><svg class="ic" style="width:16px;height:16px;color:var(--peach)"><use href="#i-volume-2"/></svg>озвучка читает полную форму</span></div>
 
     <div class="comp" id="comp1">
@@ -604,12 +747,11 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </section>
 
 <!-- ORDER -->
-<section id="order" class="hasfl" data-name="Порядок слов">
+<section id="order" data-name="Порядок слов">
   <div class="wrap">
     <h2 class="mega">Буквы режут. Грамматику нет</h2>
     <p class="lede">Вот тут все и проседают. Сокращения выучили, а фразу собирают по-русски. Немец даже в чате держит глагол на своём месте.</p>
     <div class="sp"></div>
-    <img class="fl side" data-sp=".25" src="../media/em-swap.webp" alt="" style="--s:110px;right:1%;top:20px;--d:-1s" width="110" height="110">
     <div class="lanes">
       <div class="lane rv"><small><svg class="ic"><use href="#i-message-square-heart"/></svg>Как пишем мы</small><div class="slots" id="laneRu"><span class="slot">Может,</span><span class="slot">приду</span><span class="slot">позже</span></div></div>
       <div class="lane rv"><small><svg class="ic"><use href="#i-messages-square"/></svg>Как пишет немец</small><div class="slots" id="laneDe"><span class="slot" lang="de"><sup>1</sup>Vllt</span><span class="slot v" lang="de"><sup>2</sup>komm</span><span class="slot" lang="de"><sup>3</sup>ich</span><span class="slot" lang="de"><sup>4</sup>später</span><button class="say" data-say="Vielleicht komm ich später." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div>
@@ -739,18 +881,21 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </section>
 
 
-<section class="outro" data-name="Финал">
-  <div class="wrap">
-    <div class="card">
-      <h2 class="mega">Пять сообщений больше не съедят вечер</h2>
-      <p class="lede">Раньше на такой чат уходил вечер. Теперь минута. Сокращения это лень, грамматика это железо. Держи в голове оба.</p>
-      <p class="lede">Жәй-жәй. Но стабильно.</p>
-      <div class="row" style="margin-top:20px"><a class="btn" href="#sum"><svg class="ic"><use href="#i-repeat"/></svg>Открыть шпаргалку</a><a class="btn ghost" href="#practice">Пройти задания ещё раз</a></div>
+<section class="thanks outro" data-name="Финал">
+  <div class="wrap"><div class="tpanel">
+    <img class="hbg" src="../media/bg-room.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="tgrid">
+      <div class="tcard"><img class="tobj" src="../media/obj-bubble.webp" alt="" width="279" height="216" loading="lazy"><b>Вопросы и связь</b><span>Пиши в Telegram</span><a class="tgt" href="https://t.me/stellasdeutsch" target="_blank" rel="noopener"><span class="tgi"><svg class="ic"><use href="#i-send"/></svg></span>@stellasdeutsch</a></div>
+      <div class="tmid">
+        <h2 class="mega">Спасибо, что дочитал!</h2>
+        <p class="lede">Пять сообщений больше не съедят вечер. Сокращения это лень, грамматика это железо. Жәй-жәй. Но стабильно.</p>
+        
+        <a class="btn big" href="#practice">Пройти задания ещё раз</a>
+      </div>
+      <div class="tcard tph"><img src="../media/shyngys-thanks.webp" alt="Шынгыс" width="620" height="622" loading="lazy"></div>
     </div>
-  </div>
+  </div></div>
 </section>
-
-
 </main>
 <footer>
   <div class="wrap"><span>Stellas Deutsch · немецкий по-человечески</span><a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">Telegram @stellasdeutsch</a></div>
@@ -1229,11 +1374,11 @@ function slangInit(){
         G.to(tw, {timeScale: 1 + Math.abs(v)*.6, duration:.3, overwrite:true}); G.to(band, {skewX: -v, duration:.4, overwrite:'auto'});
       }});
     });
-    ScrollTrigger.batch('.pic img, .stem', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {scale:.3, rotation:-25, duration:.9, ease:'elastic.out(1,.45)', stagger:.1}); }});
+    ScrollTrigger.batch('.pic img, .stem, .sim img, .tobj', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {scale:.3, rotation:-25, duration:.9, ease:'elastic.out(1,.45)', stagger:.1}); }});
     var party = $('#podParty');
     if(party) G.from(party, {scale:.2, y:60, rotation:-40, duration:1.1, ease:'elastic.out(1,.4)', scrollTrigger:{trigger:'#pod', start:'top 80%', once:true}});
     var plane = $('#plane');
-    if(plane) G.fromTo(plane, {x:-innerWidth*.8, y:160, rotation:-25}, {x:0, y:0, rotation:6, ease:'power1.out', scrollTrigger:{trigger:'.ask', start:'top 95%', end:'top 45%', scrub:true}});
+    if(plane) G.fromTo(plane, {x:-innerWidth*.8, y:160, rotation:-25}, {x:0, y:0, rotation:6, ease:'power1.out', scrollTrigger:{trigger:'.ask2', start:'top 95%', end:'top 45%', scrub:true}});
   }
   var REA = ['heart','fire','loveyou','starstruck','partyface'];
   function reactBurst(host, n, fromEl){
@@ -1253,9 +1398,18 @@ function slangInit(){
   function adReacts(){ if(!xOn) return; reactBurst(rx.parentNode, 6, rx.parentNode.querySelector('h2')); xT = setTimeout(adReacts, 3800); }
   if(rx) whenVisible(rx.parentNode, function(){ if(!xOn){ xOn = true; adReacts(); } }, function(){ xOn = false; clearTimeout(xT); }, .2);
 
+  /* two-tone headings like the design */
+  $$('h2.mega').forEach(function(hd){ if(hd.children.length) return; var t = hd.textContent, k = t.indexOf('. '); if(k > 0 && k < t.length-2) hd.innerHTML = t.slice(0, k+1) + ' <span class="dim">' + t.slice(k+2) + '</span>'; });
   /* ---------- reveals and headings ---------- */
   if(G){
     ScrollTrigger.batch('.rv', {start:'top 90%', once:true, onEnter:function(b){ G.from(b, {y:40, rotation:function(i){ return i%2 ? 1.5 : -1.5; }, duration:.7, ease:'back.out(1.6)', stagger:.08}); }});
+    G.from('.hphoto', {y:90, scale:.92, duration:1.2, ease:'power3.out', delay:.15});
+    G.from('.hc', {y:40, duration:.8, ease:'back.out(1.8)', stagger:.12, delay:.5});
+    G.from('.play', {scale:.3, rotation:-90, duration:1, ease:'elastic.out(1,.45)', delay:.7});
+    if($('.swave')) G.fromTo('.swave', {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', ease:'none', scrollTrigger:{trigger:'#steps', start:'top 80%', end:'center 50%', scrub:true}});
+    G.from('.cphone', {y:40, rotation:-30, duration:1, ease:'back.out(1.6)', scrollTrigger:{trigger:'.core2', start:'top 85%', once:true}});
+    if($('.aM')) G.from('.aM img', {y:60, duration:1, ease:'power3.out', scrollTrigger:{trigger:'.aM', start:'top 85%', once:true}});
+    if($('.badge')) G.from('.badge', {scale:.3, rotation:-60, duration:1.1, ease:'elastic.out(1,.45)', scrollTrigger:{trigger:'.aM', start:'top 75%', once:true}});
     if(window.SplitText){
       $$('h2.mega').forEach(function(hd){
         var sp = new SplitText(hd, {type:'words', wordsClass:'wd'});
